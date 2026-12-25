@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .big{font-size:44px;font-weight:800;margin:10px 0 0}
 .rv{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
 .rv b{display:block;margin-bottom:6px}.rv .e{color:var(--er)}.rv .g{color:var(--ok)}
-.hide{display:none}#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.w{position:relative;z-index:1}.garland{height:30px;margin:-16px -16px 10px;background:radial-gradient(circle at 12px 17px,#ff4b4b 6px,transparent 7px) 0 0/48px 30px repeat-x,radial-gradient(circle at 36px 20px,#ffd54a 6px,transparent 7px) 0 0/48px 30px repeat-x,linear-gradient(#2e7d4f,#2e7d4f) 0 5px/100% 2px no-repeat;animation:tw 1.4s ease-in-out infinite alternate}.garland::after{content:"";display:block;height:30px;margin-top:0;background:radial-gradient(circle at 24px 22px,#49c46f 6px,transparent 7px) 0 0/48px 30px repeat-x,radial-gradient(circle at 0px 20px,#5aa9ff 6px,transparent 7px) 0 0/48px 30px repeat-x;animation:tw 1.4s ease-in-out infinite alternate-reverse;transform:translateY(-30px)}@keyframes tw{from{opacity:.45}to{opacity:1}}.garland{height:100px;margin:-16px -16px -36px;background:none;animation:none;pointer-events:none;overflow:hidden}.garland::after{content:none;display:none}.garland svg{display:block}.bl{animation:tw2 2s ease-in-out infinite alternate}@keyframes tw2{from{opacity:.3}to{opacity:1}}@media (prefers-reduced-motion:reduce){.bl{animation:none}}.pri{background:linear-gradient(135deg,#c62828,#e55353);color:#fff}.bar i{background:linear-gradient(90deg,#2e9e5b,#7ad39a)}.tab.on{color:var(--ac)}.snb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:20px;padding:0}@media (prefers-reduced-motion:reduce){.garland,.garland::after{animation:none}}.tabs{display:flex;gap:6px;background:var(--bd);padding:4px;border-radius:12px;margin-bottom:6px}.tab{flex:1;border:0;background:none;padding:10px 6px;border-radius:9px;font-weight:600;color:var(--mut)}.tab.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.hide{display:none}#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.w{position:relative;z-index:1}.garland{height:30px;margin:-16px -16px 10px;background:radial-gradient(circle at 12px 17px,#ff4b4b 6px,transparent 7px) 0 0/48px 30px repeat-x,radial-gradient(circle at 36px 20px,#ffd54a 6px,transparent 7px) 0 0/48px 30px repeat-x,linear-gradient(#2e7d4f,#2e7d4f) 0 5px/100% 2px no-repeat;animation:tw 1.4s ease-in-out infinite alternate}.garland::after{content:"";display:block;height:30px;margin-top:0;background:radial-gradient(circle at 24px 22px,#49c46f 6px,transparent 7px) 0 0/48px 30px repeat-x,radial-gradient(circle at 0px 20px,#5aa9ff 6px,transparent 7px) 0 0/48px 30px repeat-x;animation:tw 1.4s ease-in-out infinite alternate-reverse;transform:translateY(-30px)}@keyframes tw{from{opacity:.45}to{opacity:1}}.garland{height:100px;margin:-16px -16px -36px;background:none;animation:none;pointer-events:none;overflow:hidden}.garland::after{content:none;display:none}.garland svg{display:block}.bl{animation:tw2 2s ease-in-out infinite alternate}@keyframes tw2{from{opacity:.3}to{opacity:1}}@media (prefers-reduced-motion:reduce){.bl{animation:none}}.pri{background:linear-gradient(135deg,#c62828,#e55353);color:#fff}.bar i{background:linear-gradient(90deg,#2e9e5b,#7ad39a)}.tab.on{color:var(--ac)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chip{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:6px 12px;font-size:14px}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.rv b{white-space:pre-wrap}.snb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:20px;padding:0}@media (prefers-reduced-motion:reduce){.garland,.garland::after{animation:none}}.tabs{display:flex;gap:6px;background:var(--bd);padding:4px;border-radius:12px;margin-bottom:6px}.tab{flex:1;border:0;background:none;padding:10px 6px;border-radius:9px;font-weight:600;color:var(--mut)}.tab.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 </style>
 </head>
 <body>
@@ -57,6 +57,19 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let S=null;
 
+let AV=null,AP=0;
+function ansHtml(){
+  const vs=[...new Set(DATA.map(x=>x.v))];
+  if(AV==null||!vs.includes(AV))AV=vs[0];
+  const L=DATA.filter(x=>x.v==AV),pg=Math.ceil(L.length/30);
+  if(AP>=pg)AP=0;
+  let h='<h2>Ответы (список)</h2><div class="chips">'+vs.map(v=>`<button class="chip ${v==AV?'on':''}" data-av="${v}">Вариант ${v}</button>`).join('')+'</div><div class="chips">'+Array.from({length:pg},(_,i)=>`<button class="chip ${i==AP?'on':''}" data-ap="${i}">${L[i*30].n}–${L[Math.min(L.length,i*30+30)-1].n}</button>`).join('')+'</div>';
+  L.slice(AP*30,AP*30+30).forEach(x=>{h+=`<div class="rv"><b>${x.n}. ${esc(x.q)}</b><div class="g">✓ ${esc(x.o[x.a])}</div></div>`});
+  return h}
+function ansBind(){
+  const go=()=>{const y=scrollY;home();scrollTo(0,y)};
+  app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{AV=+b.dataset.av;AP=0;go()});
+  app.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{AP=+b.dataset.ap;go()})}
 function home(){
   S=null;
   const wr=DATA.filter(x=>store.wrong[id(x)]).length;
@@ -71,7 +84,8 @@ function home(){
   <label class="chk"><input type="checkbox" id="shuf" ${store.opts.shuf?'checked':''}> Перемешивать варианты ответов</label>
   <label class="chk"><input type="checkbox" id="exam" ${store.opts.exam?'checked':''}> Экзаменационный режим (без подсказки после ответа)</label>
   ${Object.keys(store.wrong).length||Object.keys(store.done).length?'<button class="lnk" id="rst">Сбросить прогресс</button>':''}`;
-  app.innerHTML=h;
+  h+=ansHtml();
+  app.innerHTML=h;ansBind();
   app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>start(DATA.filter(x=>x.v==b.dataset.v),'Вариант '+b.dataset.v,+b.dataset.v));
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{cur=b.dataset.s;DATA=SUBJ[cur].data;store.cur=cur;save();home()});
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const m=b.dataset.m;
@@ -120,7 +134,7 @@ function finish(){
   if(n==40){const g=[[95,'A','Отлично'],[90,'A–','Отлично'],[85,'B+','Хорошо'],[80,'B','Хорошо'],[75,'B–','Хорошо'],[70,'C+','Удовлетворительно'],[65,'C','Удовлетворительно'],[60,'C–','Удовлетворительно'],[55,'D+','Удовлетворительно'],[50,'D','Удовлетворительно'],[25,'F+','Неудовлетворительно'],[0,'F','Неудовлетворительно']].find(r=>pts>=r[0]);h+=`<br>Оценка: <b style="display:inline">${g[1]}</b> · ${g[2]}`}
   h+='</div>';
   h+=`<div class="row" style="gap:8px;margin:12px 0"><button class="pri" id="home">В меню</button>${S.wrong.length?'<button class="pri" id="rt">Повторить ошибки</button>':''}</div>`;
-  if(S.wrong.length){h+='<h2>Ошибки</h2>';S.wrong.forEach(({x,k})=>h+=`<div class="rv"><b>${esc(x.q)}</b><div class="e">✗ ${esc(x.o[k])}</div><div class="g">✓ ${esc(x.o[x.a])}</div></div>`)}
+  if(S.wrong.length){h+='<h2>Ошибки</h2>';S.wrong.forEach(({x,k})=>h+=`<div class="rv"><b>${esc(x.q)}</b><div class="e">✗ Твой ответ: ${esc(x.o[k])}</div><div class="g">✓ Правильно: ${esc(x.o[x.a])}</div></div>`)}
   app.innerHTML=h;scrollTo(0,0);
   $('#home').onclick=home;
   const rt=$('#rt');if(rt)rt.onclick=()=>start(S.wrong.map(w=>w.x),'Ошибки');
